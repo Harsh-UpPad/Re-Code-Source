@@ -3,7 +3,7 @@ FROM https://microsoft.com AS build
 WORKDIR /src
 
 # Copy csproj and restore dependencies
-COPY *.csproj ./
+COPY WebApplication1.csproj ./
 RUN dotnet restore
 
 # Copy everything else and build
@@ -15,7 +15,6 @@ FROM https://microsoft.com
 WORKDIR /app
 COPY --from=build /app/publish .
 
-# Render routes traffic to port 8080 by default
 ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080
 
